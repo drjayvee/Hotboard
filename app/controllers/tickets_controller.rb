@@ -1,5 +1,5 @@
 class TicketsController < ApplicationController
-  before_action :set_ticket, only: %i[ show edit update destroy ]
+  before_action :set_ticket, only: %i[ show edit update update_state destroy ]
 
   def index
     @tickets = Ticket.all.group_by(&:state)
@@ -36,6 +36,11 @@ class TicketsController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  end
+
+  def update_state
+    @ticket.update(state: params[:state])
+    redirect_back_or_to root_path
   end
 
   def destroy

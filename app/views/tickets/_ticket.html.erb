@@ -1,7 +1,13 @@
 <%# locals: (ticket:) %>
 
 <%= turbo_frame_tag ticket do %>
-  <div id="<%= dom_id ticket, :wrapper %>" class="ticket-card">
+  <div
+    id="<%= dom_id ticket, :wrapper %>"
+    class="ticket-card"
+    draggable="true"
+    data-drag-target="draggable"
+    data-change-state-url="<%= update_state_ticket_path(ticket) %>"
+  >
     <div>
       <strong class="block font-medium mb-1">Title:</strong>
       <%= ticket.title %>
