@@ -11,6 +11,18 @@ Turbo.StreamActions.log = function () {
   console[method](this.getAttribute("message"))
 }
 
+addEventListener('turbo:visit', (event) => {
+  console.info('Turbo visit:', event.detail.action, event.detail.url);
+})
+
+addEventListener('turbo:render', (event) => {
+  console.info('Turbo rendered with:', event.detail.renderMethod);
+})
+
+addEventListener('turbo:frame-render', (event) => {
+  console.info('Turbo frame rendered:', event.target.getAttribute('id'));
+})
+
 // https://boringrails.com/articles/data-turbo-confirm-beautiful-dialog
 Turbo.config.forms.confirm = function (message, element, submitter) {
   const dialog = document.getElementById('turbo-confirm-dialog')
