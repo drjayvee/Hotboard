@@ -2,7 +2,7 @@ class TicketsController < ApplicationController
   before_action :set_ticket, only: %i[ show edit update destroy ]
 
   def index
-    @tickets = Ticket.all
+    @tickets = Ticket.all.group_by(&:state)
     @new_ticket = Ticket.new
   end
 

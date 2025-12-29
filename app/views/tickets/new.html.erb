@@ -3,7 +3,7 @@
 <div class="md:w-2/3 w-full">
   <h1 class="font-bold text-4xl">New ticket</h1>
   <%= turbo_frame_tag @ticket do %>
-    <div data-controller="remove-element"> <%# technically not needed if turbo_frame_request? %>
+    <div data-controller="remove-element" class="ticket-card"> <%# technically not needed if turbo_frame_request? %>
       <%= render "form", ticket: @ticket %>
 
       <% if turbo_frame_request? %>
